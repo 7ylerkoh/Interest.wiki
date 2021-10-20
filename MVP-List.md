@@ -1,4 +1,4 @@
-## Interest is a Pinterest clone with a subtle but groundbreaking visual difference as it lacks the letter "P". 
+### Interest is a Pinterest clone with a subtle but groundbreaking visual difference as it lacks the letter "P". 
 1. Hosting on Heroku (0.5 days)
 2. Landing page (0.5 days): sample board themes and scroll prompt to sign in
 3. Profile (2 days): new user creation, user login/demo user login, corresponding authentication
