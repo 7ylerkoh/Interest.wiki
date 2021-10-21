@@ -1,5 +1,5 @@
-#Postgres Database Schema
-##`users`
+# Postgres Database Schema
+## `users`
 | column name       | data type | details                   |
 |-------------------|-----------|---------------------------|
 | `id`              | integer   | not null, primary key     |
@@ -18,7 +18,7 @@
 + index on `username, unique: true`
 + index on `session_token, unique: true`
 
-##`posts`
+## `posts`
 | column name        | data type | details                        |
 |--------------------|-----------|--------------------------------|
 | `id`               | integer   | not null, primary key          |
@@ -36,7 +36,7 @@
 +`user_id` references `users` table
 +`board_id` references `users` table
 
-##`board`
+## `board`
 | column name       | data type | details                        |
 |-------------------|-----------|--------------------------------|
 | `id`              | integer   | not null, indexed, primary key |
@@ -51,7 +51,7 @@
 + index on `user_id`
 +`user_id` references `users` table
 
-##`follows`
+## `follows`
 | column name   | data type | details                        |
 |---------------|-----------|--------------------------------|
 | `id`          | integer   | not null, indexed, primary key |
