@@ -76,7 +76,7 @@ Sample State
     },
     errors: {
         login: [“Incorrect username / password combination"],
-        postForm: ["Title/Image url cannot be blank"],
+        postForm: ["Image url cannot be blank"],
 
     },
     session: { currentUser: 2 }
