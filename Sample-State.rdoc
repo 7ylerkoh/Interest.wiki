@@ -1,0 +1,84 @@
+Sample State
+{
+  entities: {
+    users: {
+      1: {
+        id: 1,
+        email: "gereon753@gmail.com",
+        username: “gereon753”,
+        first_name: "Gereon",
+        last_name: "Schiller",
+        age: 21,
+        pronouns: "he, him, his",
+        bio: "example bio for gereon753"
+      },
+      2: {
+        id: 2,
+        email: "liz_951@gmail.com",
+        username: “liz951”,
+        first_name: "Elizabeth",
+        last_name: "Crawford",
+        age: 21,
+        pronouns: "she, her, hers",
+        bio: "example bio for liz951"
+      }
+    },
+    posts: {
+      1: {
+        id: 1,
+        user_id: 2,
+        title: “fall inpso”,
+        description: “10 cute ways to wear flannel”,
+        board_id: 2,
+        img_file: "ex_img_file.jpeg",
+        destination_link: "blog.url.com"
+      },
+      2: {
+        id: 2,
+        user_id: 1,
+        title: “latte art”,
+        description: “swan latte art”,
+        board_id: 1,
+        img_file: "ex_img_file.jpeg",
+        destination_link: "blog.url.com"
+      }
+    },
+    boards: {
+      1: {
+        id: 1,
+        user_id: 1,
+        title: “home office”,
+        description: “small footprint home office layouts”,
+        boardcover_file: "boardimg.jpeg",
+        secret: true,
+        personalization: true,
+      },
+      8: {
+        id: 2,
+        user_id: 2,
+        title: “halloween costume ideas”,
+        description: “spooky”,
+        boardcover_file: "boardimg.jpeg",
+        secret: false,
+        personalization: true,
+      }
+    },
+    follows: {
+      1: {
+        id: 1,
+        follower_id: 1,
+        followee_id: 2,
+      }
+    },
+    ui: {
+        loading: true / false,
+        modal: true / false
+    },
+    errors: {
+        login: [“Incorrect username / password combination"],
+        postForm: ["Title/Image url cannot be blank"],
+
+    },
+    session: { currentUser: 2 }
+  }
+}
