@@ -59,7 +59,7 @@
       2: {
         id: 2,
         boardId: 2,
-        pinId: 2,      }
+        pinId: 2,
     },
     follows: {
       1: {
@@ -73,9 +73,8 @@
         modal: true / false
     },
     errors: {
-        login: [“Incorrect username / password combination"],
-        postForm: ["Image url cannot be blank"],
-
+        login: [“Incorrect username or password combination"],
+        postForm: ["Img url cannot be blank"]
     },
     session: { currentUser: 2 }
   }
