@@ -1,6 +1,6 @@
 # Postgres Database Schema
 ## `users`
-| column name       | data type | details                   |
+| Column Name       | Data Type | Details                   |
 |-------------------|-----------|---------------------------|
 | `id`              | integer   | not null, primary key     |
 | `email`           | string    | not null, indexed, unique |
@@ -17,9 +17,28 @@
 + index on `email, unique: true`
 + index on `username, unique: true`
 + index on `session_token, unique: true`
++ `has_many` association `pins`
++ `has_many` association `boards`
 
-## `posts`
-| column name        | data type | details                        |
+## `boards`
+| Column Name       | Data Type | Details                        |
+|-------------------|-----------|--------------------------------|
+| `id`              | integer   | not null, indexed, primary key |
+| `user_id`         | integer   | not null, indexed, foreign key |
+| `title`           | string    | not null                       |
+| `description`     | text      |                                |
+| `boardcover_file` | string    | not null                       |
+| `secret`          | boolean   | not null                       |
+| `personalization` | boolean   | not null                       |
+| `created_at`      | datetime  | not null                       |
+| `updated_at`      | datetime  | not null                       |
++ index on `user_id`
++ `belongs_to` association `users`
++ `has_many` association `board_pins`
++ `has_many` through `board_pins` association `pins`
+
+## `pins`
+| Column Name        | Data Type | Details                        |
 |--------------------|-----------|--------------------------------|
 | `id`               | integer   | not null, primary key          |
 | `user_id`          | integer   | not null, indexed, foreign key |
@@ -33,26 +52,26 @@
 | `updated_at`       | datetime  | not null                       |
 + index on `user_id`
 + index on `board_id`
-+`user_id` references `users` table
-+`board_id` references `users` table
++ `belongs_to` association `users` (user that created the pin)
++ `has_many` association `board_pins`
++ `has_many` through `board_pins` association `boards`
 
-## `board`
-| column name       | data type | details                        |
-|-------------------|-----------|--------------------------------|
-| `id`              | integer   | not null, indexed, primary key |
-| `user_id`         | integer   | not null, indexed, foreign key |
-| `title`           | string    | not null                       |
-| `description`     | text      |                                |
-| `boardcover_file` | string    | not null                       |
-| `secret`          | boolean   | not null                       |
-| `personalization` | boolean   | not null                       |
-| `created_at`      | datetime  | not null                       |
-| `updated_at`      | datetime  | not null                       |
-+ index on `user_id`
-+`user_id` references `users` table
+
+## `board_pins`
+| Column Name  | Data Type | Details                        |
+|--------------|-----------|--------------------------------|
+| `id`         | integer   | not null, indexed, primary key |
+| `board_id`   | integer   | not null, indexed              |
+| `pin_id`     | integer   | not null, indexed              |
+| `created_at` | datetime  | not null                       |
+| `updated_at` | datetime  | not null                       |
++ index on `board_id`
++ index on `pin_id`
++ `belongs_to` association `boards`
++ `belongs_to` association `pins`
 
 ## `follows`
-| column name   | data type | details                        |
+| Column Name   | Data Type | Details                        |
 |---------------|-----------|--------------------------------|
 | `id`          | integer   | not null, indexed, primary key |
 | `follower_id` | integer   | not null, indexed, foreign key |
