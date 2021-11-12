@@ -2,7 +2,7 @@ Welcome to the Interest wiki
 
 Interest is a clone of Pinterest, a place of visual discovery and inspiration.
 
-[Interest Link Placeholder](https://github.com/tkoh13/Interest/wiki)
+[Live Site](https://interest-fsp.herokuapp.com/)
 
 ## Interest Design Documents
 - [MVP list](https://github.com/tkoh13/Interest/wiki/MVP-List)
